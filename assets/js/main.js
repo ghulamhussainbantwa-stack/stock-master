@@ -37,6 +37,27 @@ $(document).ready(function () {
     var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
         return new bootstrap.Tooltip(tooltipTriggerEl);
     });
+
+    // Globally strictly prevent negative numbers on all number inputs
+    $(document).on('input', 'input[type="number"]', function () {
+        if ($(this).val() < 0) {
+            $(this).val(Math.abs($(this).val()));
+        }
+    });
+
+    // Prevent typing the minus sign (-) or 'e' character
+    $(document).on('keydown', 'input[type="number"]', function (e) {
+        if (e.key === '-' || e.key === 'e' || e.key === 'E') {
+            e.preventDefault();
+        }
+    });
+
+    // Ensure all number inputs have min="0"
+    $('input[type="number"]').each(function() {
+        if (!$(this).attr('min')) {
+            $(this).attr('min', '0');
+        }
+    });
 });
 
 // SweetAlert Helper Function

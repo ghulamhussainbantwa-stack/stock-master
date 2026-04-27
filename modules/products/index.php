@@ -67,12 +67,12 @@ $categories = $catStmt->fetchAll();
                   
                   <div class="col-md-12">
                       <div class="form-floating">
-                          <select class="form-select custom-input" id="prodCategory" name="category_id" required>
-                              <option value="">Select Category...</option>
+                          <input list="categoryList" class="form-control custom-input" id="prodCategory" name="category_name" placeholder="Type Category..." required>
+                          <datalist id="categoryList">
                               <?php foreach($categories as $cat): ?>
-                                  <option value="<?= $cat['id'] ?>"><?= htmlspecialchars($cat['name']) ?></option>
+                                  <option value="<?= htmlspecialchars($cat['name']) ?>"></option>
                               <?php endforeach; ?>
-                          </select>
+                          </datalist>
                           <label for="prodCategory">Category</label>
                       </div>
                   </div>
@@ -195,7 +195,7 @@ function editProduct(id) {
         $('#productId').val(p.id);
         $('#prodName').val(p.name);
         $('#prodSku').val(p.sku);
-        $('#prodCategory').val(p.category_id);
+        $('#prodCategory').val(p.category_name);
         $('#prodPurchase').val(p.purchase_price);
         $('#prodSelling').val(p.selling_price);
         $('#prodQty').val(p.quantity);

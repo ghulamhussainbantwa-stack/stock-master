@@ -56,23 +56,23 @@ $suppliers = $supStmt->fetchAll();
               <div class="row g-3">
                   <div class="col-md-6">
                       <div class="form-floating">
-                          <select class="form-select custom-input" id="purProduct" name="product_id" required onchange="updatePrice()">
-                              <option value="" data-price="0">Select Product...</option>
+                          <input list="prodList" class="form-control custom-input" id="purProduct" name="product_name" placeholder="Type Product Name..." required>
+                          <datalist id="prodList">
                               <?php foreach($products as $p): ?>
-                                  <option value="<?= $p['id'] ?>" data-price="<?= $p['purchase_price'] ?>"><?= htmlspecialchars($p['name']) ?> (<?= $p['sku'] ?>)</option>
+                                  <option value="<?= htmlspecialchars($p['name']) ?>"></option>
                               <?php endforeach; ?>
-                          </select>
+                          </datalist>
                           <label for="purProduct">Product</label>
                       </div>
                   </div>
                   <div class="col-md-6">
                       <div class="form-floating">
-                          <select class="form-select custom-input" id="purSupplier" name="supplier_id" required>
-                              <option value="">Select Supplier...</option>
+                          <input list="supList" class="form-control custom-input" id="purSupplier" name="supplier_name" placeholder="Type Supplier Name..." required>
+                          <datalist id="supList">
                               <?php foreach($suppliers as $s): ?>
-                                  <option value="<?= $s['id'] ?>"><?= htmlspecialchars($s['name']) ?></option>
+                                  <option value="<?= htmlspecialchars($s['name']) ?>"></option>
                               <?php endforeach; ?>
-                          </select>
+                          </datalist>
                           <label for="purSupplier">Supplier</label>
                       </div>
                   </div>
@@ -154,8 +154,7 @@ $(document).ready(function() {
 });
 
 function updatePrice() {
-    let price = $('#purProduct').find(':selected').data('price');
-    if(price) $('#purPrice').val(price);
+    // Disabled auto price fill since product is now typed text.
     calcTotal();
 }
 

@@ -74,6 +74,10 @@ body {
     box-shadow: 0 0 0 0.25rem rgba(99, 102, 241, 0.25) !important;
     border-color: var(--primary-color) !important;
 }
+.custom-input option {
+    background-color: var(--bs-body-bg);
+    color: var(--bs-body-color);
+}
 .form-floating label {
     color: var(--text-muted);
 }
@@ -108,6 +112,8 @@ body {
     z-index: 999;
     box-shadow: var(--shadow-md);
     border-right: 1px solid var(--border-color);
+    overflow-y: auto;
+    overflow-x: hidden;
 }
 #sidebar.collapsed {
     margin-left: -260px;

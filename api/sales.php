@@ -18,13 +18,13 @@ if ($action == 'list') {
     echo json_encode(['data' => $stmt->fetchAll()]);
 } 
 elseif ($action == 'checkout' && $_SERVER['REQUEST_METHOD'] == 'POST') {
-    $customer_name = sanitize($_POST['customer_name']);
-    $sale_date = $_POST['sale_date'];
-    $total_amount = $_POST['total_amount'];
+    $customer_name = sanitize($_POST['customer_name'] ?? '');
+    $sale_date = $_POST['sale_date'] ?? date('Y-m-d');
+    $total_amount = $_POST['total_amount'] ?? 0;
     
-    $product_ids = $_POST['product_id']; // Array
-    $quantities = $_POST['quantity'];     // Array
-    $prices = $_POST['price'];            // Array
+    $product_ids = $_POST['product_id'] ?? []; // Array
+    $quantities = $_POST['quantity'] ?? [];     // Array
+    $prices = $_POST['price'] ?? [];            // Array
 
     if (empty($product_ids)) {
         echo json_encode(['status'=>'error', 'message'=>'Cart is empty']);
@@ -68,6 +68,36 @@ elseif ($action == 'checkout' && $_SERVER['REQUEST_METHOD'] == 'POST') {
     } catch(Exception $e) {
         $pdo->rollBack();
         echo json_encode(['status' => 'error', 'message' => $e->getMessage()]);
+    }
+}
+elseif ($action == 'delete' && $_SERVER['REQUEST_METHOD'] == 'POST') {
+    $id = $_POST['id'] ?? null;
+    try {
+        $pdo->beginTransaction();
+
+        // 1. Fetch sale items to restore stock
+        $stmtItems = $pdo->prepare("SELECT product_id, quantity FROM sale_items WHERE sale_id = ?");
+        $stmtItems->execute([$id]);
+        $items = $stmtItems->fetchAll();
+
+        // 2. Restore stock for each item
+        $stmtRestore = $pdo->prepare("UPDATE products SET quantity = quantity + ? WHERE id = ?");
+        foreach($items as $item){
+            $stmtRestore->execute([$item['quantity'], $item['product_id']]);
+        }
+
+        // 3. Delete the sale (sale_items should automatically delete if CASCADE is set, but let's be safe and delete them first)
+        $stmtDelItems = $pdo->prepare("DELETE FROM sale_items WHERE sale_id = ?");
+        $stmtDelItems->execute([$id]);
+
+        $stmtDelSale = $pdo->prepare("DELETE FROM sales WHERE id = ?");
+        $stmtDelSale->execute([$id]);
+
+        $pdo->commit();
+        echo json_encode(['status' => 'success', 'message' => 'Invoice deleted and stock restored successfully!']);
+    } catch (PDOException $e) {
+        $pdo->rollBack();
+        echo json_encode(['status' => 'error', 'message' => 'Failed to delete sale or restore stock.']);
     }
 }
 ?>

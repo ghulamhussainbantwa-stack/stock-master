@@ -13,10 +13,10 @@ if ($action == 'list') {
     echo json_encode(['data' => $stmt->fetchAll()]);
 } 
 elseif ($action == 'add' && $_SERVER['REQUEST_METHOD'] == 'POST') {
-    $name = sanitize($_POST['name']);
-    $contact = sanitize($_POST['contact']);
-    $address = sanitize($_POST['address']);
-    $gst = sanitize($_POST['gst']);
+    $name = sanitize($_POST['name'] ?? '');
+    $contact = sanitize($_POST['contact'] ?? '');
+    $address = sanitize($_POST['address'] ?? '');
+    $gst = sanitize($_POST['gst'] ?? '');
     $stmt = $pdo->prepare("INSERT INTO suppliers (name, contact, address, gst) VALUES (?, ?, ?, ?)");
     if ($stmt->execute([$name, $contact, $address, $gst])) echo json_encode(['status' => 'success', 'message' => 'Supplier added successfully!']);
     else echo json_encode(['status' => 'error', 'message' => 'Failed to add supplier.']);
@@ -27,17 +27,17 @@ elseif ($action == 'get' && isset($_GET['id'])) {
     echo json_encode($stmt->fetch());
 } 
 elseif ($action == 'edit' && $_SERVER['REQUEST_METHOD'] == 'POST') {
-    $id = $_POST['id'];
-    $name = sanitize($_POST['name']);
-    $contact = sanitize($_POST['contact']);
-    $address = sanitize($_POST['address']);
-    $gst = sanitize($_POST['gst']);
+    $id = $_POST['id'] ?? null;
+    $name = sanitize($_POST['name'] ?? '');
+    $contact = sanitize($_POST['contact'] ?? '');
+    $address = sanitize($_POST['address'] ?? '');
+    $gst = sanitize($_POST['gst'] ?? '');
     $stmt = $pdo->prepare("UPDATE suppliers SET name=?, contact=?, address=?, gst=? WHERE id=?");
     if ($stmt->execute([$name, $contact, $address, $gst, $id])) echo json_encode(['status' => 'success', 'message' => 'Supplier updated!']);
     else echo json_encode(['status' => 'error', 'message' => 'Failed to update.']);
 } 
 elseif ($action == 'delete' && $_SERVER['REQUEST_METHOD'] == 'POST') {
-    $id = $_POST['id'];
+    $id = $_POST['id'] ?? null;
     try {
         $stmt = $pdo->prepare("DELETE FROM suppliers WHERE id=?");
         $stmt->execute([$id]);

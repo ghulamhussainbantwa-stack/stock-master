@@ -46,13 +46,40 @@ $(document).ready(function() {
                 className: 'text-end',
                 render: function(data) {
                     return `
-                        <a href="invoice.php?id=${data}" target="_blank" class="btn btn-sm btn-outline-info rounded-circle" title="Print Invoice">
+                        <a href="invoice.php?id=${data}" target="_blank" class="btn btn-sm btn-outline-info rounded-circle me-1" title="Print Invoice">
                             <i class="fa-solid fa-print"></i>
                         </a>
+                        <button class="btn btn-sm btn-outline-danger rounded-circle" onclick="deleteSale(${data})" title="Delete & Return to Stock">
+                            <i class="fa-solid fa-rotate-left"></i>
+                        </button>
                     `;
                 }
             }
         ]
     });
 });
+
+function deleteSale(id) {
+    Swal.fire({
+        title: 'Return Items?',
+        text: "This will delete the invoice and RESTORE the items back to inventory stock! This action cannot be reversed.",
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#ef4444',
+        cancelButtonColor: '#6b7280',
+        confirmButtonText: 'Yes, Delete & Return Stock!'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            $.post('../../api/sales.php', {action: 'delete', id: id}, function(res) {
+                let response = JSON.parse(res);
+                if(response.status === 'success') {
+                    $('#salesTable').DataTable().ajax.reload();
+                    Swal.fire({ icon: 'success', title: 'Restored!', text: response.message, timer: 2000, showConfirmButton: false });
+                } else {
+                    Swal.fire({ icon: 'error', title: 'Error', text: response.message });
+                }
+            });
+        }
+    });
+}
 </script>

@@ -74,10 +74,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
                 <button class="btn btn-primary w-100 py-3 rounded-3 fw-bold custom-btn" type="submit">Sign in <i class="fa-solid fa-arrow-right ms-2"></i></button>
             </form>
-            <div class="mt-4 text-center">
-                <small class="text-muted">Demo Credentials:</small><br>
-                <small class="text-muted">Admin: admin@stockmaster.com / admin123</small>
-            </div>
+
         </div>
     </div>
 </main>

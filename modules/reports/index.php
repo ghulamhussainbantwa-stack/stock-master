@@ -49,7 +49,7 @@ $salesData = $stmtSales->fetchAll();
     <div class="card glass-card border-0 shadow-sm">
         <div class="card-body">
             <h5 class="card-title fw-bold mb-4">Stock Valuation Report</h5>
-            <table class="table table-hover table-striped w-100 data-table">
+            <table class="table table-hover table-striped w-100 data-table" data-export-title="Current Stock Report">
                 <thead class="table-light">
                     <tr>
                         <th>Product & SKU</th>
@@ -84,7 +84,7 @@ $salesData = $stmtSales->fetchAll();
     <div class="card glass-card border-0 shadow-sm border-top border-danger border-3">
         <div class="card-body">
             <h5 class="card-title fw-bold mb-4 text-danger"><i class="fa-solid fa-circle-exclamation me-2"></i>Items needing restock</h5>
-            <table class="table table-hover w-100 data-table">
+            <table class="table table-hover w-100 data-table" data-export-title="Low Stock Alerts">
                 <thead class="table-light">
                     <tr>
                         <th>Product Name</th>
@@ -117,7 +117,7 @@ $salesData = $stmtSales->fetchAll();
     <div class="card glass-card border-0 shadow-sm">
         <div class="card-body">
             <h5 class="card-title fw-bold mb-4">Daily Sales (<?= date('F Y') ?>)</h5>
-            <table class="table table-hover w-100 data-table">
+            <table class="table table-hover w-100 data-table" data-export-title="Sales Report">
                 <thead class="table-light">
                     <tr>
                         <th>Date</th>
@@ -148,9 +148,32 @@ $salesData = $stmtSales->fetchAll();
 
 <script>
 $(document).ready(function() {
-    $('.data-table').DataTable({
-        pageLength: 25,
-        dom: '<"d-flex justify-content-between align-items-center mb-3"lf>rt<"d-flex justify-content-between align-items-center mt-3"ip>'
+    $('.data-table').each(function() {
+        var exportTitle = $(this).data('export-title') || 'StockMaster Report';
+        $(this).DataTable({
+            pageLength: 25,
+            dom: '<"d-flex flex-wrap justify-content-between align-items-center mb-3"l<"d-flex gap-2 mx-auto"B>f>rt<"d-flex justify-content-between align-items-center mt-3"ip>',
+            buttons: [
+                {
+                    extend: 'csv',
+                    title: exportTitle,
+                    className: 'btn btn-success btn-sm',
+                    text: '<i class="fa-solid fa-file-csv me-1"></i> CSV'
+                },
+                {
+                    extend: 'excel',
+                    title: exportTitle,
+                    className: 'btn btn-primary btn-sm',
+                    text: '<i class="fa-solid fa-file-excel me-1"></i> Excel'
+                },
+                {
+                    extend: 'pdf',
+                    title: exportTitle,
+                    className: 'btn btn-danger btn-sm',
+                    text: '<i class="fa-solid fa-file-pdf me-1"></i> PDF'
+                }
+            ]
+        });
     });
 });
 </script>

@@ -38,12 +38,29 @@ if ($action == 'list') {
     echo json_encode(['data' => $stmt->fetchAll()]);
 } 
 elseif ($action == 'add' && $_SERVER['REQUEST_METHOD'] == 'POST') {
-    $name = sanitize($_POST['name']);
-    $sku = sanitize($_POST['sku']);
-    $cat_id = $_POST['category_id'];
-    $purchase_price = $_POST['purchase_price'];
-    $selling_price = $_POST['selling_price'];
-    $quantity = $_POST['quantity'];
+    $name = sanitize($_POST['name'] ?? '');
+    $sku = sanitize($_POST['sku'] ?? '');
+    $category_name = sanitize($_POST['category_name'] ?? '');
+    
+    // Auto-create category if needed
+    $cat_id = null;
+    if(!empty($category_name)) {
+        $stmtCat = $pdo->prepare("SELECT id FROM categories WHERE name = ?");
+        $stmtCat->execute([$category_name]);
+        $catRow = $stmtCat->fetch();
+        if($catRow) {
+            $cat_id = $catRow['id'];
+        } else {
+            $stmtInsertCat = $pdo->prepare("INSERT INTO categories (name, description) VALUES (?, '')");
+            $stmtInsertCat->execute([$category_name]);
+            $cat_id = $pdo->lastInsertId();
+        }
+    }
+
+    $purchase_price = $_POST['purchase_price'] ?? 0;
+    $purchase_price = $_POST['purchase_price'] ?? 0;
+    $selling_price = $_POST['selling_price'] ?? 0;
+    $quantity = $_POST['quantity'] ?? 0;
     $image = 'default.png';
 
     if (isset($_FILES['image']) && $_FILES['image']['size'] > 0) {
@@ -63,18 +80,35 @@ elseif ($action == 'add' && $_SERVER['REQUEST_METHOD'] == 'POST') {
     }
 } 
 elseif ($action == 'get' && isset($_GET['id'])) {
-    $stmt = $pdo->prepare("SELECT * FROM products WHERE id = ?");
+    $stmt = $pdo->prepare("SELECT p.*, c.name as category_name FROM products p LEFT JOIN categories c ON p.category_id = c.id WHERE p.id = ?");
     $stmt->execute([$_GET['id']]);
     echo json_encode($stmt->fetch());
 } 
 elseif ($action == 'edit' && $_SERVER['REQUEST_METHOD'] == 'POST') {
-    $id = $_POST['id'];
-    $name = sanitize($_POST['name']);
-    $sku = sanitize($_POST['sku']);
-    $cat_id = $_POST['category_id'];
-    $purchase_price = $_POST['purchase_price'];
-    $selling_price = $_POST['selling_price'];
-    $quantity = $_POST['quantity'];
+    $id = $_POST['id'] ?? null;
+    $name = sanitize($_POST['name'] ?? '');
+    $sku = sanitize($_POST['sku'] ?? '');
+    $category_name = sanitize($_POST['category_name'] ?? '');
+    
+    // Auto-create category if needed
+    $cat_id = null;
+    if(!empty($category_name)) {
+        $stmtCat = $pdo->prepare("SELECT id FROM categories WHERE name = ?");
+        $stmtCat->execute([$category_name]);
+        $catRow = $stmtCat->fetch();
+        if($catRow) {
+            $cat_id = $catRow['id'];
+        } else {
+            $stmtInsertCat = $pdo->prepare("INSERT INTO categories (name, description) VALUES (?, '')");
+            $stmtInsertCat->execute([$category_name]);
+            $cat_id = $pdo->lastInsertId();
+        }
+    }
+
+    $purchase_price = $_POST['purchase_price'] ?? 0;
+    $purchase_price = $_POST['purchase_price'] ?? 0;
+    $selling_price = $_POST['selling_price'] ?? 0;
+    $quantity = $_POST['quantity'] ?? 0;
     
     // fetch existing image
     $stmt = $pdo->prepare("SELECT image FROM products WHERE id = ?");
