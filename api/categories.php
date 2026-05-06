@@ -20,8 +20,8 @@ if ($action == 'list') {
     echo json_encode(['data' => $stmt->fetchAll()]);
 } 
 elseif ($action == 'add' && $_SERVER['REQUEST_METHOD'] == 'POST') {
-    $name = sanitize($_POST['name']);
-    $desc = sanitize($_POST['description']);
+    $name = sanitize($_POST['name'] ?? '');
+    $desc = sanitize($_POST['description'] ?? '');
     $stmt = $pdo->prepare("INSERT INTO categories (name, description) VALUES (?, ?)");
     if ($stmt->execute([$name, $desc])) echo json_encode(['status' => 'success', 'message' => 'Category added successfully!']);
     else echo json_encode(['status' => 'error', 'message' => 'Failed to add category.']);
@@ -32,9 +32,9 @@ elseif ($action == 'get' && isset($_GET['id'])) {
     echo json_encode($stmt->fetch());
 } 
 elseif ($action == 'edit' && $_SERVER['REQUEST_METHOD'] == 'POST') {
-    $id = $_POST['id'];
-    $name = sanitize($_POST['name']);
-    $desc = sanitize($_POST['description']);
+    $id = $_POST['id'] ?? null;
+    $name = sanitize($_POST['name'] ?? '');
+    $desc = sanitize($_POST['description'] ?? '');
     $stmt = $pdo->prepare("UPDATE categories SET name=?, description=? WHERE id=?");
     if ($stmt->execute([$name, $desc, $id])) echo json_encode(['status' => 'success', 'message' => 'Category updated!']);
     else echo json_encode(['status' => 'error', 'message' => 'Failed to update.']);

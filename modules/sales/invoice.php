@@ -52,10 +52,10 @@ $items = $stmtItems->fetchAll();
             <table>
                 <tr>
                     <td class="title">
-                        StockMaster
+                        <?= htmlspecialchars(STORE_NAME) ?>
                         <div style="font-size: 14px; color: #6b7280; font-weight: normal; margin-top: 5px;">
-                            123 Wholesale Market, Mumbai, India<br>
-                            Phone: +91-9876543210 <br> Email: info@stockmaster.example.com
+                            <?= htmlspecialchars(STORE_ADDRESS) ?><br>
+                            Phone: <?= htmlspecialchars(STORE_PHONE) ?> <br> Email: <?= htmlspecialchars(STORE_EMAIL) ?>
                         </div>
                     </td>
                     <td class="invoice-details">

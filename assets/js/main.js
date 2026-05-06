@@ -1,8 +1,28 @@
 $(document).ready(function () {
     // Top Navbar Toggle
     $('#sidebarCollapse').on('click', function () {
-        $('#sidebar').toggleClass('collapsed');
-        $('#content').toggleClass('expanded');
+        if ($(window).width() < 768) {
+            // Mobile: Toggle as an off-canvas drawer
+            $('#sidebar').toggleClass('active');
+            $('.wrapper').toggleClass('sidebar-active');
+            // Ensure desktop classes are removed to prevent conflict
+            $('#sidebar').removeClass('collapsed');
+            $('#content').removeClass('expanded');
+        } else {
+            // Desktop & Tablet: Toggle as a side-collapse
+            $('#sidebar').toggleClass('collapsed');
+            $('#content').toggleClass('expanded');
+            // Ensure mobile classes are removed
+            $('#sidebar').removeClass('active');
+            $('.wrapper').removeClass('sidebar-active');
+        }
+    });
+
+    // Close sidebar when clicking on the overlay (mobile only)
+    $('.wrapper').on('click', function(e) {
+        if ($(this).hasClass('sidebar-active') && !$(e.target).closest('#sidebar, #sidebarCollapse').length) {
+            $('#sidebarCollapse').click();
+        }
     });
 
     // Dark Mode Toggle Logic
@@ -36,6 +56,27 @@ $(document).ready(function () {
     var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
     var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
         return new bootstrap.Tooltip(tooltipTriggerEl);
+    });
+
+    // Globally strictly prevent negative numbers on all number inputs
+    $(document).on('input', 'input[type="number"]', function () {
+        if ($(this).val() < 0) {
+            $(this).val(Math.abs($(this).val()));
+        }
+    });
+
+    // Prevent typing the minus sign (-) or 'e' character
+    $(document).on('keydown', 'input[type="number"]', function (e) {
+        if (e.key === '-' || e.key === 'e' || e.key === 'E') {
+            e.preventDefault();
+        }
+    });
+
+    // Ensure all number inputs have min="0"
+    $('input[type="number"]').each(function() {
+        if (!$(this).attr('min')) {
+            $(this).attr('min', '0');
+        }
     });
 });
 

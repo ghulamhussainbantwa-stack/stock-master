@@ -49,32 +49,34 @@ $salesData = $stmtSales->fetchAll();
     <div class="card glass-card border-0 shadow-sm">
         <div class="card-body">
             <h5 class="card-title fw-bold mb-4">Stock Valuation Report</h5>
-            <table class="table table-hover table-striped w-100 data-table">
-                <thead class="table-light">
-                    <tr>
-                        <th>Product & SKU</th>
-                        <th>Category</th>
-                        <th>Quantity in Hand</th>
-                        <th class="text-end">Total Valuation (₹)</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <?php foreach($stockData as $s): $totalStockValue += $s['stock_value']; ?>
-                    <tr>
-                        <td><strong><?= htmlspecialchars($s['name']) ?></strong> <small class="text-muted d-block"><?= $s['sku'] ?></small></td>
-                        <td><?= htmlspecialchars($s['category'] ?: 'N/A') ?></td>
-                        <td><?= $s['quantity'] ?></td>
-                        <td class="text-end fw-bold">₹<?= number_format($s['stock_value'], 2) ?></td>
-                    </tr>
-                    <?php endforeach; ?>
-                </tbody>
-                <tfoot>
-                    <tr class="table-light">
-                        <th colspan="3" class="text-end fs-5">Estimated Total Stock Value:</th>
-                        <th class="text-end fs-5 text-primary">₹<?= number_format($totalStockValue, 2) ?></th>
-                    </tr>
-                </tfoot>
-            </table>
+            <div class="table-responsive">
+                <table class="table table-hover table-striped w-100 data-table" data-export-title="Current Stock Report">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Product & SKU</th>
+                            <th>Category</th>
+                            <th>Quantity in Hand</th>
+                            <th class="text-end">Total Valuation (₹)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php foreach($stockData as $s): $totalStockValue += $s['stock_value']; ?>
+                        <tr>
+                            <td><strong><?= htmlspecialchars($s['name']) ?></strong> <small class="text-muted d-block"><?= $s['sku'] ?></small></td>
+                            <td><?= htmlspecialchars($s['category'] ?: 'N/A') ?></td>
+                            <td><?= $s['quantity'] ?></td>
+                            <td class="text-end fw-bold">₹<?= number_format($s['stock_value'], 2) ?></td>
+                        </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                    <tfoot>
+                        <tr class="table-light">
+                            <th colspan="3" class="text-end fs-5">Estimated Total Stock Value:</th>
+                            <th class="text-end fs-5 text-primary">₹<?= number_format($totalStockValue, 2) ?></th>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
         </div>
     </div>
   </div>
@@ -84,30 +86,32 @@ $salesData = $stmtSales->fetchAll();
     <div class="card glass-card border-0 shadow-sm border-top border-danger border-3">
         <div class="card-body">
             <h5 class="card-title fw-bold mb-4 text-danger"><i class="fa-solid fa-circle-exclamation me-2"></i>Items needing restock</h5>
-            <table class="table table-hover w-100 data-table">
-                <thead class="table-light">
-                    <tr>
-                        <th>Product Name</th>
-                        <th>SKU</th>
-                        <th>Purchase Price</th>
-                        <th>Selling Price</th>
-                        <th class="text-center">Current Qty</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <?php foreach($lowStock as $ls): ?>
-                    <tr>
-                        <td class="fw-bold"><?= htmlspecialchars($ls['name']) ?></td>
-                        <td><?= $ls['sku'] ?></td>
-                        <td>₹<?= $ls['purchase_price'] ?></td>
-                        <td>₹<?= $ls['selling_price'] ?></td>
-                        <td class="text-center h5">
-                            <span class="badge bg-danger rounded-pill px-3 py-2"><?= $ls['quantity'] ?></span>
-                        </td>
-                    </tr>
-                    <?php endforeach; ?>
-                </tbody>
-            </table>
+            <div class="table-responsive">
+                <table class="table table-hover w-100 data-table" data-export-title="Low Stock Alerts">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Product Name</th>
+                            <th>SKU</th>
+                            <th>Purchase Price</th>
+                            <th>Selling Price</th>
+                            <th class="text-center">Current Qty</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php foreach($lowStock as $ls): ?>
+                        <tr>
+                            <td class="fw-bold"><?= htmlspecialchars($ls['name']) ?></td>
+                            <td><?= $ls['sku'] ?></td>
+                            <td>₹<?= $ls['purchase_price'] ?></td>
+                            <td>₹<?= $ls['selling_price'] ?></td>
+                            <td class="text-center h5">
+                                <span class="badge bg-danger rounded-pill px-3 py-2"><?= $ls['quantity'] ?></span>
+                            </td>
+                        </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+            </div>
         </div>
     </div>
   </div>
@@ -117,28 +121,30 @@ $salesData = $stmtSales->fetchAll();
     <div class="card glass-card border-0 shadow-sm">
         <div class="card-body">
             <h5 class="card-title fw-bold mb-4">Daily Sales (<?= date('F Y') ?>)</h5>
-            <table class="table table-hover w-100 data-table">
-                <thead class="table-light">
-                    <tr>
-                        <th>Date</th>
-                        <th class="text-end">Total Revenue (₹)</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <?php $totalRev = 0; foreach($salesData as $sd): $totalRev += $sd['total']; ?>
-                    <tr>
-                        <td><?= date('d M Y', strtotime($sd['sdate'])) ?></td>
-                        <td class="text-end fw-bold">₹<?= number_format($sd['total'], 2) ?></td>
-                    </tr>
-                    <?php endforeach; ?>
-                </tbody>
-                <tfoot>
-                    <tr class="table-light">
-                        <th class="text-end fs-5">Total Month Revenue:</th>
-                        <th class="text-end fs-5 text-success">₹<?= number_format($totalRev, 2) ?></th>
-                    </tr>
-                </tfoot>
-            </table>
+            <div class="table-responsive">
+                <table class="table table-hover w-100 data-table" data-export-title="Sales Report">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Date</th>
+                            <th class="text-end">Total Revenue (₹)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php $totalRev = 0; foreach($salesData as $sd): $totalRev += $sd['total']; ?>
+                        <tr>
+                            <td><?= date('d M Y', strtotime($sd['sdate'])) ?></td>
+                            <td class="text-end fw-bold">₹<?= number_format($sd['total'], 2) ?></td>
+                        </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                    <tfoot>
+                        <tr class="table-light">
+                            <th class="text-end fs-5">Total Month Revenue:</th>
+                            <th class="text-end fs-5 text-success">₹<?= number_format($totalRev, 2) ?></th>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
         </div>
     </div>
   </div>
@@ -148,9 +154,33 @@ $salesData = $stmtSales->fetchAll();
 
 <script>
 $(document).ready(function() {
-    $('.data-table').DataTable({
-        pageLength: 25,
-        dom: '<"d-flex justify-content-between align-items-center mb-3"lf>rt<"d-flex justify-content-between align-items-center mt-3"ip>'
+    $('.data-table').each(function() {
+        var exportTitle = $(this).data('export-title') || 'StockMaster Report';
+        $(this).DataTable({
+            responsive: true,
+            pageLength: 25,
+            dom: '<"d-flex flex-wrap justify-content-between align-items-center mb-3"l<"d-flex gap-2 mx-auto"B>f>rt<"d-flex justify-content-between align-items-center mt-3"ip>',
+            buttons: [
+                {
+                    extend: 'csv',
+                    title: exportTitle,
+                    className: 'btn btn-success btn-sm',
+                    text: '<i class="fa-solid fa-file-csv me-1"></i> CSV'
+                },
+                {
+                    extend: 'excel',
+                    title: exportTitle,
+                    className: 'btn btn-primary btn-sm',
+                    text: '<i class="fa-solid fa-file-excel me-1"></i> Excel'
+                },
+                {
+                    extend: 'pdf',
+                    title: exportTitle,
+                    className: 'btn btn-danger btn-sm',
+                    text: '<i class="fa-solid fa-file-pdf me-1"></i> PDF'
+                }
+            ]
+        });
     });
 });
 </script>

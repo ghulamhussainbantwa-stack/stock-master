@@ -8,6 +8,12 @@ define('DB_PASS', '');     // Change if password exists
 define('DB_NAME', 'stockmaster');
 define('BASE_URL', 'http://localhost/StockMaster/');
 
+// Store Details (Change these before giving to client)
+define('STORE_NAME', 'StockMaster');
+define('STORE_ADDRESS', 'Karachi, Pakistan');
+define('STORE_PHONE', '+9233271349');
+define('STORE_EMAIL', 'ghulamhussainbantwa@gmail.com');
+
 try {
     $pdo = new PDO("mysql:host=" . DB_HOST . ";dbname=" . DB_NAME . ";charset=utf8mb4", DB_USER, DB_PASS);
     // Set the PDO error mode to exception

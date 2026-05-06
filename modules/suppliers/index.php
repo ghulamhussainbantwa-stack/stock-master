@@ -8,34 +8,36 @@ if(!has_permission(['Admin', 'Store Manager'])) {
 }
 ?>
 
-<div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-3">
-    <h3 class="fw-bold"><i class="fa-solid fa-truck-field text-primary me-2"></i> Suppliers</h3>
-    <button class="btn btn-primary rounded-3 fw-bold" data-bs-toggle="modal" data-bs-target="#supplierModal" onclick="resetForm()">
+<div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center mb-4 border-bottom pb-3 gap-3">
+    <h3 class="fw-bold mb-0"><i class="fa-solid fa-truck-field text-primary me-2"></i> Suppliers</h3>
+    <button class="btn btn-primary rounded-3 fw-bold w-100 w-sm-auto" data-bs-toggle="modal" data-bs-target="#supplierModal" onclick="resetForm()">
         <i class="fa-solid fa-plus me-1"></i> Add Supplier
     </button>
 </div>
 
 <div class="card glass-card border-0">
     <div class="card-body">
-        <table id="suppliersTable" class="table table-hover w-100 table-responsive">
-            <thead class="table-light">
-                <tr>
-                    <th>ID</th>
-                    <th>Supplier Name</th>
-                    <th>Contact</th>
-                    <th>GST No.</th>
-                    <th>Address</th>
-                    <th class="text-end">Actions</th>
-                </tr>
-            </thead>
-            <tbody></tbody>
-        </table>
+        <div class="table-responsive">
+            <table id="suppliersTable" class="table table-hover w-100">
+                <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Supplier Name</th>
+                        <th>Contact</th>
+                        <th>GST No.</th>
+                        <th>Address</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
     </div>
 </div>
 
 <!-- Modal -->
 <div class="modal fade" id="supplierModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
     <div class="modal-content glass-card border-0">
       <div class="modal-header border-bottom">
         <h5 class="modal-title fw-bold"><i class="fa-solid fa-truck me-2"></i><span>Add Supplier</span></h5>
@@ -60,7 +62,7 @@ if(!has_permission(['Admin', 'Store Manager'])) {
                   <div class="col-md-6 mb-3">
                       <div class="form-floating">
                           <input type="text" class="form-control custom-input" id="supGst" name="gst" placeholder="GST Number">
-                          <label for="supGst">GST No. (Optional)</label>
+                          <label for="supGst">GST No.</label>
                       </div>
                   </div>
               </div>
@@ -84,6 +86,7 @@ if(!has_permission(['Admin', 'Store Manager'])) {
 let table;
 $(document).ready(function() {
     table = $('#suppliersTable').DataTable({
+        responsive: true,
         ajax: '../../api/suppliers.php?action=list',
         columns: [
             { data: 'id' },

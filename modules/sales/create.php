@@ -16,9 +16,9 @@ $products = $stmt->fetchAll();
 <div class="row g-4 mb-4">
     <!-- POS Product Selector -->
     <div class="col-lg-8">
-        <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-3 gap-2">
             <h4 class="fw-bold mb-0"><i class="fa-solid fa-cash-register text-primary me-2"></i> Point of Sale</h4>
-            <div class="w-50">
+            <div class="w-100 w-md-50">
                 <div class="input-group">
                     <span class="input-group-text bg-transparent border-end-0"><i class="fa-solid fa-search"></i></span>
                     <input type="text" id="searchProduct" class="form-control border-start-0 custom-input" placeholder="Search by name or SKU...">

@@ -36,47 +36,47 @@ $stmt = $pdo->query("SELECT id, customer_name, total_amount, sale_date FROM sale
 $recentOrders = $stmt->fetchAll();
 ?>
 
-<div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-3">
-    <h3 class="fw-bold"><i class="fa-solid fa-chart-line text-primary me-2"></i> Dashboard Overview</h3>
+<div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center mb-4 border-bottom pb-3 gap-3">
+    <h3 class="fw-bold mb-0"><i class="fa-solid fa-chart-line text-primary me-2"></i> Dashboard Overview</h3>
     <div>
         <span class="text-muted"><i class="fa-regular fa-calendar me-1"></i> <?= date('F d, Y') ?></span>
     </div>
 </div>
 
 <!-- KPI Cards -->
-<div class="row g-4 mb-4">
-    <div class="col-md-3">
+<div class="row g-3 g-md-4 mb-4">
+    <div class="col-sm-6 col-xl-3">
         <div class="card glass-card h-100 kpi-card bg-gradient-primary">
-            <div class="card-body">
+            <div class="card-body p-4">
                 <i class="fa-solid fa-boxes-stacked kpi-icon text-white"></i>
-                <h6 class="text-uppercase text-white-50 fw-bold">Total Products</h6>
+                <h6 class="text-uppercase text-white-50 fw-bold small">Total Products</h6>
                 <h2 class="fw-bold mb-0 text-white animate-number" data-target="<?= $totalProducts ?>">0</h2>
             </div>
         </div>
     </div>
-    <div class="col-md-3">
+    <div class="col-sm-6 col-xl-3">
         <div class="card glass-card h-100 kpi-card bg-gradient-danger">
-            <div class="card-body">
+            <div class="card-body p-4">
                 <i class="fa-solid fa-triangle-exclamation kpi-icon text-white"></i>
-                <h6 class="text-uppercase text-white-50 fw-bold">Low Stock alerts</h6>
+                <h6 class="text-uppercase text-white-50 fw-bold small">Low Stock alerts</h6>
                 <h2 class="fw-bold mb-0 text-white animate-number" data-target="<?= $lowStock ?>">0</h2>
             </div>
         </div>
     </div>
-    <div class="col-md-3">
+    <div class="col-sm-6 col-xl-3">
         <div class="card glass-card h-100 kpi-card bg-gradient-success">
-            <div class="card-body">
+            <div class="card-body p-4">
                 <i class="fa-solid fa-indian-rupee-sign kpi-icon text-white"></i>
-                <h6 class="text-uppercase text-white-50 fw-bold">Sales Today</h6>
+                <h6 class="text-uppercase text-white-50 fw-bold small">Sales Today</h6>
                 <h2 class="fw-bold mb-0 text-white animate-number" data-currency="true" data-target="<?= $salesToday ?>">0</h2>
             </div>
         </div>
     </div>
-    <div class="col-md-3">
+    <div class="col-sm-6 col-xl-3">
         <div class="card glass-card h-100 kpi-card bg-gradient-warning">
-            <div class="card-body">
+            <div class="card-body p-4">
                 <i class="fa-solid fa-file-invoice kpi-icon text-white"></i>
-                <h6 class="text-uppercase text-white-50 fw-bold">Total Orders</h6>
+                <h6 class="text-uppercase text-white-50 fw-bold small">Total Orders</h6>
                 <h2 class="fw-bold mb-0 text-white animate-number" data-target="<?= $totalOrders ?>">0</h2>
             </div>
         </div>
@@ -90,8 +90,10 @@ $recentOrders = $stmt->fetchAll();
             <div class="card-header bg-transparent border-bottom-0 pt-4 pb-0">
                 <h5 class="fw-bold mb-0"><i class="fa-solid fa-chart-bar text-primary me-2"></i> Monthly Sales (<?= $year ?>)</h5>
             </div>
-            <div class="card-body">
-                <canvas id="salesChart" height="100"></canvas>
+            <div class="card-body p-2 p-md-4">
+                <div style="position: relative; height: clamp(250px, 50vh, 350px); width: 100%;">
+                    <canvas id="salesChart"></canvas>
+                </div>
             </div>
         </div>
     </div>
@@ -166,6 +168,7 @@ $recentOrders = $stmt->fetchAll();
             },
             options: {
                 responsive: true,
+                maintainAspectRatio: false,
                 plugins: {
                     legend: { display: false }
                 },

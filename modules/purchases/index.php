@@ -15,35 +15,37 @@ $supStmt = $pdo->query("SELECT id, name FROM suppliers ORDER BY name ASC");
 $suppliers = $supStmt->fetchAll();
 ?>
 
-<div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-3">
-    <h3 class="fw-bold"><i class="fa-solid fa-cart-arrow-down text-primary me-2"></i> Purchases (Stock In)</h3>
-    <button class="btn btn-primary rounded-3 fw-bold" data-bs-toggle="modal" data-bs-target="#purchaseModal" onclick="resetForm()">
+<div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center mb-4 border-bottom pb-3 gap-3">
+    <h3 class="fw-bold mb-0"><i class="fa-solid fa-cart-arrow-down text-primary me-2"></i> Purchases (Stock In)</h3>
+    <button class="btn btn-primary rounded-3 fw-bold w-100 w-sm-auto" data-bs-toggle="modal" data-bs-target="#purchaseModal" onclick="resetForm()">
         <i class="fa-solid fa-plus me-1"></i> Add Purchase
     </button>
 </div>
 
 <div class="card glass-card border-0">
     <div class="card-body">
-        <table id="purchasesTable" class="table table-hover w-100">
-            <thead class="table-light">
-                <tr>
-                    <th>ID</th>
-                    <th>Date</th>
-                    <th>Product</th>
-                    <th>Supplier</th>
-                    <th>Qty</th>
-                    <th>Unit Price</th>
-                    <th>Total Cost</th>
-                </tr>
-            </thead>
-            <tbody></tbody>
-        </table>
+        <div class="table-responsive">
+            <table id="purchasesTable" class="table table-hover w-100 nowrap">
+                <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Date</th>
+                        <th>Product</th>
+                        <th>Supplier</th>
+                        <th>Qty</th>
+                        <th>Unit Price</th>
+                        <th>Total Cost</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
     </div>
 </div>
 
 <!-- Modal -->
 <div class="modal fade" id="purchaseModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-lg modal-dialog-centered">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
     <div class="modal-content glass-card border-0">
       <div class="modal-header border-bottom">
         <h5 class="modal-title fw-bold"><i class="fa-solid fa-truck-ramp-box me-2"></i><span>Record Purchase</span></h5>
@@ -56,23 +58,23 @@ $suppliers = $supStmt->fetchAll();
               <div class="row g-3">
                   <div class="col-md-6">
                       <div class="form-floating">
-                          <select class="form-select custom-input" id="purProduct" name="product_id" required onchange="updatePrice()">
-                              <option value="" data-price="0">Select Product...</option>
+                          <input list="prodList" class="form-control custom-input" id="purProduct" name="product_name" placeholder="Type Product Name..." required>
+                          <datalist id="prodList">
                               <?php foreach($products as $p): ?>
-                                  <option value="<?= $p['id'] ?>" data-price="<?= $p['purchase_price'] ?>"><?= htmlspecialchars($p['name']) ?> (<?= $p['sku'] ?>)</option>
+                                  <option value="<?= htmlspecialchars($p['name']) ?>"></option>
                               <?php endforeach; ?>
-                          </select>
+                          </datalist>
                           <label for="purProduct">Product</label>
                       </div>
                   </div>
                   <div class="col-md-6">
                       <div class="form-floating">
-                          <select class="form-select custom-input" id="purSupplier" name="supplier_id" required>
-                              <option value="">Select Supplier...</option>
+                          <input list="supList" class="form-control custom-input" id="purSupplier" name="supplier_name" placeholder="Type Supplier Name..." required>
+                          <datalist id="supList">
                               <?php foreach($suppliers as $s): ?>
-                                  <option value="<?= $s['id'] ?>"><?= htmlspecialchars($s['name']) ?></option>
+                                  <option value="<?= htmlspecialchars($s['name']) ?>"></option>
                               <?php endforeach; ?>
-                          </select>
+                          </datalist>
                           <label for="purSupplier">Supplier</label>
                       </div>
                   </div>
@@ -80,7 +82,7 @@ $suppliers = $supStmt->fetchAll();
                   <div class="col-md-4">
                       <div class="form-floating">
                           <input type="number" step="0.01" class="form-control custom-input" id="purPrice" name="purchase_price" placeholder="Price" required oninput="calcTotal()">
-                          <label for="purPrice">Purchase Price / Unit</label>
+                          <label for="purPrice">Unit Price</label>
                       </div>
                   </div>
                   <div class="col-md-4">
@@ -120,6 +122,7 @@ $(document).ready(function() {
     document.getElementById('purDate').valueAsDate = new Date();
 
     table = $('#purchasesTable').DataTable({
+        responsive: true,
         ajax: '../../api/purchases.php?action=list',
         order: [[1, 'desc'], [0, 'desc']],
         columns: [
@@ -154,8 +157,7 @@ $(document).ready(function() {
 });
 
 function updatePrice() {
-    let price = $('#purProduct').find(':selected').data('price');
-    if(price) $('#purPrice').val(price);
+    // Disabled auto price fill since product is now typed text.
     calcTotal();
 }
 

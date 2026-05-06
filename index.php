@@ -43,7 +43,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/style.css?v=2.5">
 </head>
 <body class="login-body d-flex align-items-center py-4 bg-body-tertiary">
 
@@ -74,10 +74,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
                 <button class="btn btn-primary w-100 py-3 rounded-3 fw-bold custom-btn" type="submit">Sign in <i class="fa-solid fa-arrow-right ms-2"></i></button>
             </form>
-            <div class="mt-4 text-center">
-                <small class="text-muted">Demo Credentials:</small><br>
-                <small class="text-muted">Admin: admin@stockmaster.com / admin123</small>
-            </div>
+
         </div>
     </div>
 </main>

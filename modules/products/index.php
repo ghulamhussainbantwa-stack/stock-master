@@ -12,35 +12,37 @@ $catStmt = $pdo->query("SELECT id, name FROM categories ORDER BY name ASC");
 $categories = $catStmt->fetchAll();
 ?>
 
-<div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-3">
-    <h3 class="fw-bold"><i class="fa-solid fa-box text-primary me-2"></i> Products Database</h3>
-    <button class="btn btn-primary rounded-3 fw-bold shadow-sm" data-bs-toggle="modal" data-bs-target="#productModal" onclick="resetForm()">
+<div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center mb-4 border-bottom pb-3 gap-3">
+    <h3 class="fw-bold mb-0"><i class="fa-solid fa-box text-primary me-2"></i> Products Database</h3>
+    <button class="btn btn-primary rounded-3 fw-bold shadow-sm w-100 w-sm-auto" data-bs-toggle="modal" data-bs-target="#productModal" onclick="resetForm()">
         <i class="fa-solid fa-plus me-1"></i> Add New Product
     </button>
 </div>
 
 <div class="card glass-card border-0 mb-4 shadow-sm">
     <div class="card-body">
-        <table id="productsTable" class="table table-hover w-100 align-middle">
-            <thead class="table-light">
-                <tr>
-                    <th>Image</th>
-                    <th>Product Name & SKU</th>
-                    <th>Category</th>
-                    <th>Purchase Price</th>
-                    <th>Selling Price</th>
-                    <th>Stock Qty</th>
-                    <th class="text-end">Actions</th>
-                </tr>
-            </thead>
-            <tbody></tbody>
-        </table>
+        <div class="table-responsive">
+            <table id="productsTable" class="table table-hover w-100 align-middle nowrap">
+                <thead class="table-light">
+                    <tr>
+                        <th>Image</th>
+                        <th>Product Name & SKU</th>
+                        <th>Category</th>
+                        <th>Purchase Price</th>
+                        <th>Selling Price</th>
+                        <th>Stock Qty</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
     </div>
 </div>
 
 <!-- Modal -->
 <div class="modal fade" id="productModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-lg modal-dialog-centered">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
     <div class="modal-content glass-card border-0">
       <div class="modal-header border-bottom">
         <h5 class="modal-title fw-bold"><i class="fa-solid fa-cube me-2"></i><span>Add Product</span></h5>
@@ -67,12 +69,12 @@ $categories = $catStmt->fetchAll();
                   
                   <div class="col-md-12">
                       <div class="form-floating">
-                          <select class="form-select custom-input" id="prodCategory" name="category_id" required>
-                              <option value="">Select Category...</option>
+                          <input list="categoryList" class="form-control custom-input" id="prodCategory" name="category_name" placeholder="Type Category..." required>
+                          <datalist id="categoryList">
                               <?php foreach($categories as $cat): ?>
-                                  <option value="<?= $cat['id'] ?>"><?= htmlspecialchars($cat['name']) ?></option>
+                                  <option value="<?= htmlspecialchars($cat['name']) ?>"></option>
                               <?php endforeach; ?>
-                          </select>
+                          </datalist>
                           <label for="prodCategory">Category</label>
                       </div>
                   </div>
@@ -117,6 +119,7 @@ $categories = $catStmt->fetchAll();
 let table;
 $(document).ready(function() {
     table = $('#productsTable').DataTable({
+        responsive: true,
         ajax: '../../api/products.php?action=list',
         columns: [
             { 
@@ -195,7 +198,7 @@ function editProduct(id) {
         $('#productId').val(p.id);
         $('#prodName').val(p.name);
         $('#prodSku').val(p.sku);
-        $('#prodCategory').val(p.category_id);
+        $('#prodCategory').val(p.category_name);
         $('#prodPurchase').val(p.purchase_price);
         $('#prodSelling').val(p.selling_price);
         $('#prodQty').val(p.quantity);
