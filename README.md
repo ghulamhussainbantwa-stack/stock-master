@@ -28,12 +28,6 @@ An ultra-modern, professional inventory management system built with Core PHP 8,
 3. **Database Config:**
    - If your root password is not blank, edit `config.php` and change `DB_PASS`.
    - Ensure `BASE_URL` in `config.php` matches your local URL path (`http://localhost/StockMaster/`).
-4. **Login:**
-   - Go to `http://localhost/StockMaster/`
-   - Use the demo user credentials:
-     - Admin: `admin@stockmaster.com` / `admin123`
-     - Manager: `manager@stockmaster.com` / `admin123`
-     - Viewer: `viewer@stockmaster.com` / `admin123`
 
 ## Directory Structure
 - `/api/` - Houses the PHP scripts handling AJAX calls (JSON responses)
